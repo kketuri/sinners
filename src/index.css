@@ -32,16 +32,21 @@
   --color-tint-sky: #e6f1f4;
   --color-tint-lilac: #f1e9f6;
 
-  /* Brand accent, pulled from the SINNERS wordmark */
-  --color-sin-red: #ec6a55;
-  --color-sin-red-dim: #d85b48;
-  --color-candy-blue: #6fa9cf;
-  --color-candy-orange: #ef9c3b;
-  --color-candy-lilac: #a68cd0;
-  --color-candy-olive: #b3a83f;
-  --color-candy-coral: #e57468;
+  /* Bold flat color blocks (sticker sections) */
+  --color-mustard: #f5b820;
+  --color-sky-bold: #5fb6e8;
 
-  --shadow-glow-red: 0 18px 45px -12px rgb(236 106 85 / 0.55);
+  /* Brand accent, pulled from the SINNERS wordmark — kept vivid and high-contrast against paper/white */
+  --color-sin-red: #f2432c;
+  --color-sin-red-dim: #d6331d;
+  --color-candy-blue: #1f8fd6;
+  --color-candy-orange: #f5900c;
+  --color-candy-lilac: #8447d6;
+  --color-candy-olive: #92a300;
+  --color-candy-coral: #f04a3d;
+
+  --shadow-glow-red: 0 18px 45px -12px rgb(242 67 44 / 0.55);
+  --shadow-glow-red-lg: 0 22px 55px -14px rgb(242 67 44 / 0.65);
   --shadow-card: 0 16px 34px -16px rgb(14 36 41 / 0.22);
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -103,5 +108,27 @@
   .no-scrollbar {
     scrollbar-width: none;
     -ms-overflow-style: none;
+  }
+
+  /* Sticker-card system: thick ink border + hard offset shadow (no blur) */
+  .sticker-card {
+    border: 3px solid var(--color-ink);
+    box-shadow: 6px 6px 0 0 var(--color-ink);
+  }
+  .sticker-card-sm {
+    border: 2.5px solid var(--color-ink);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .sticker-badge {
+    border: 3px solid var(--color-ink);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 3px var(--color-cream);
+    paint-order: stroke fill;
+  }
+  .text-stroke-lg {
+    -webkit-text-stroke: 5px var(--color-cream);
+    paint-order: stroke fill;
   }
 }

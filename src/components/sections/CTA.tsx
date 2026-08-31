@@ -68,7 +68,7 @@ export function CTA() {
               />
               <button
                 type="submit"
-                className="press-feedback flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--color-cream)] px-6 py-4 text-base font-semibold text-[var(--color-sin-red-dim)] shadow-lg transition-transform duration-200 ease-out hover:scale-[1.03]"
+                className="press-feedback flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--color-cream)] px-6 py-4 text-base font-semibold text-[var(--color-sin-red-dim)] shadow-lg transition-transform duration-200 ease-out hover:scale-[1.05]"
               >
                 Get My Code
                 <ArrowRight size={18} weight="bold" />

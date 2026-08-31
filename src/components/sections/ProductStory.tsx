@@ -63,7 +63,7 @@ export function ProductStory() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href="#shop"
-                  className="press-feedback rounded-full bg-[var(--color-sin-red)] px-7 py-4 text-base font-semibold text-[var(--color-cream)] shadow-[var(--shadow-glow-red)] transition-transform duration-200 ease-out hover:scale-[1.03]"
+                  className="press-feedback rounded-full bg-[var(--color-sin-red)] px-7 py-4 text-base font-semibold text-[var(--color-cream)] shadow-[var(--shadow-glow-red)] transition-[transform,box-shadow] duration-200 ease-out hover:scale-[1.05] hover:shadow-[var(--shadow-glow-red-lg)]"
                 >
                   Shop Sinners
                 </a>
@@ -156,22 +156,22 @@ function MobileStory() {
 
       <div id="story-mobile" className="bg-[var(--color-paper)] px-5 py-16 sm:px-8">
         <Reveal>
-          <p className="text-xs font-semibold tracking-[0.18em] text-[var(--color-candy-orange)] uppercase">
+          <p className="text-xs font-bold tracking-[0.18em] text-[var(--color-candy-orange)] uppercase">
             The Contents
           </p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold text-[var(--color-ink)]">
+          <h2 className="mt-3 font-display text-4xl leading-[0.95] font-extrabold text-[var(--color-ink)]">
             What&apos;s actually in the pack
           </h2>
         </Reveal>
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-7 flex flex-col gap-4">
           {INGREDIENTS.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.04}>
-              <Bubble tail="right" accent={item.color} className="max-w-sm">
-                <span className="font-display text-lg font-bold" style={{ color: item.color }}>
+              <Bubble tail="right" accent={item.color} className="max-w-md">
+                <span className="font-display text-2xl font-bold" style={{ color: item.color }}>
                   {item.amount}
                 </span>
-                <p className="text-sm font-semibold text-[var(--color-ink)]">{item.name}</p>
-                <p className="mt-1 text-xs leading-snug text-[var(--color-ink-dim)]">{item.note}</p>
+                <p className="mt-0.5 text-base font-semibold text-[var(--color-ink)]">{item.name}</p>
+                <p className="mt-1.5 text-sm leading-snug text-[var(--color-ink-dim)]">{item.note}</p>
               </Bubble>
             </Reveal>
           ))}
@@ -180,31 +180,31 @@ function MobileStory() {
 
       <div className="bg-[var(--color-tint-peach)] px-5 py-16 sm:px-8">
         <Reveal>
-          <h2 className="font-display text-3xl font-extrabold text-[var(--color-ink)]">
+          <h2 className="font-display text-4xl leading-[0.95] font-extrabold text-[var(--color-ink)]">
             Built for what&apos;s next
           </h2>
         </Reveal>
-        <div className="mt-6 flex flex-col gap-3">
+        <div className="mt-7 flex flex-col gap-4">
           {BENEFITS.map((item, i) => {
             const Icon = ICONS[item.key as keyof typeof ICONS]
             return (
               <Reveal key={item.key} delay={i * 0.04}>
-                <Bubble tail="left" accent={item.color} className="max-w-sm">
-                  <div className="flex items-center gap-2">
+                <Bubble tail="left" accent={item.color} className="max-w-md">
+                  <div className="flex items-center gap-3">
                     <div
-                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
                       style={{ background: `${item.color}26`, color: item.color }}
                     >
-                      <Icon size={16} weight="bold" />
+                      <Icon size={22} weight="bold" />
                     </div>
-                    <span className="font-display text-lg font-bold text-[var(--color-ink)]">{item.title}</span>
+                    <span className="font-display text-2xl font-bold text-[var(--color-ink)]">{item.title}</span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-snug text-[var(--color-ink-dim)]">{item.body}</p>
-                  <div className="mt-2 flex items-baseline gap-1.5">
-                    <span className="font-display text-xl font-extrabold" style={{ color: item.color }}>
+                  <p className="mt-2 text-sm leading-snug text-[var(--color-ink-dim)]">{item.body}</p>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="font-display text-3xl font-extrabold" style={{ color: item.color }}>
                       {item.stat}
                     </span>
-                    <span className="text-[10px] text-[var(--color-ink-dim)]">{item.statLabel}</span>
+                    <span className="text-xs text-[var(--color-ink-dim)]">{item.statLabel}</span>
                   </div>
                 </Bubble>
               </Reveal>

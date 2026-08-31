@@ -5,7 +5,7 @@ import { BENEFITS } from '../../lib/content'
 
 const ICONS = { energized: Lightning, focused: Target, workouts: Barbell }
 
-const TOPS = ['20%', '46%', '72%']
+const TOPS = ['18%', '46%', '74%']
 
 export function BenefitBubble({ index, progress }: { index: number; progress: MotionValue<number> }) {
   const item = BENEFITS[index]
@@ -23,26 +23,28 @@ export function BenefitBubble({ index, progress }: { index: number; progress: Mo
 
   return (
     <div
-      className="absolute w-52 sm:w-60"
+      className="absolute w-64 sm:w-80"
       style={{ top: TOPS[index], right: 'clamp(0.75rem, 4vw, 4.5rem)' }}
     >
       <motion.div style={{ opacity, transform }}>
         <Bubble tail="left" accent={item.color}>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <div
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
               style={{ background: `${item.color}26`, color: item.color }}
             >
-              <Icon size={16} weight="bold" />
+              <Icon size={22} weight="bold" />
             </div>
-            <span className="font-display text-lg font-bold text-[var(--color-ink)]">{item.title}</span>
+            <span className="font-display text-2xl font-bold text-[var(--color-ink)] sm:text-3xl">
+              {item.title}
+            </span>
           </div>
-          <p className="mt-1.5 text-xs leading-snug text-[var(--color-ink-dim)]">{item.body}</p>
-          <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="font-display text-xl font-extrabold" style={{ color: item.color }}>
+          <p className="mt-2 text-sm leading-snug text-[var(--color-ink-dim)] sm:text-base">{item.body}</p>
+          <div className="mt-3 flex items-baseline gap-2">
+            <span className="font-display text-3xl font-extrabold" style={{ color: item.color }}>
               {item.stat}
             </span>
-            <span className="text-[10px] text-[var(--color-ink-dim)]">{item.statLabel}</span>
+            <span className="text-xs text-[var(--color-ink-dim)]">{item.statLabel}</span>
           </div>
         </Bubble>
       </motion.div>

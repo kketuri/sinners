@@ -27,14 +27,14 @@ export function IngredientBubble({ index, progress }: { index: number; progress:
   const transform = useMotionTemplate`translateY(${y}px) scale(${scale})`
 
   return (
-    <div className="absolute w-48 sm:w-56" style={{ top: pos.top, [pos.side]: 'clamp(0.75rem, 3vw, 3rem)' }}>
+    <div className="absolute w-60 sm:w-72" style={{ top: pos.top, [pos.side]: 'clamp(0.75rem, 3vw, 3rem)' }}>
       <motion.div style={{ opacity, transform }}>
         <Bubble tail={pos.side === 'left' ? 'right' : 'left'} accent={item.color}>
-          <span className="font-display text-lg font-bold" style={{ color: item.color }}>
+          <span className="font-display text-2xl font-bold sm:text-3xl" style={{ color: item.color }}>
             {item.amount}
           </span>
-          <p className="text-sm font-semibold text-[var(--color-ink)]">{item.name}</p>
-          <p className="mt-1 text-xs leading-snug text-[var(--color-ink-dim)]">{item.note}</p>
+          <p className="mt-0.5 text-base font-semibold text-[var(--color-ink)] sm:text-lg">{item.name}</p>
+          <p className="mt-1.5 text-sm leading-snug text-[var(--color-ink-dim)]">{item.note}</p>
         </Bubble>
       </motion.div>
     </div>
