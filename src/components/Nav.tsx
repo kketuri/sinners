@@ -18,7 +18,7 @@ export function Nav() {
       <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:h-[72px] sm:px-8">
         <div className="flex h-full items-center rounded-full border border-black/5 bg-[var(--color-cream)]/90 px-4 shadow-[var(--shadow-card)] backdrop-blur-md sm:px-5">
           <a href="#top" className="press-feedback">
-            <Logo className="h-6 sm:h-7" />
+            <Logo className="h-11 sm:h-12" />
           </a>
         </div>
 
