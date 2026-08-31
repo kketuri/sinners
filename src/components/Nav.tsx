@@ -1,0 +1,88 @@
+import { List, X } from '@phosphor-icons/react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
+import { Logo } from './brand/Logo'
+
+const LINKS = [
+  { href: '#ingredients', label: "What's Inside" },
+  { href: '#benefits', label: 'Benefits' },
+  { href: '#flavors', label: 'Flavors' },
+  { href: '#reviews', label: 'Reviews' },
+]
+
+export function Nav() {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50">
+      <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:h-[72px] sm:px-8">
+        <div className="flex h-full items-center rounded-full border border-white/10 bg-[var(--color-ink)]/70 px-4 backdrop-blur-md sm:px-5">
+          <a href="#top" className="press-feedback">
+            <Logo className="text-xl sm:text-2xl" />
+          </a>
+        </div>
+
+        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-[var(--color-ink)]/70 px-2 py-2 backdrop-blur-md lg:flex">
+          {LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="press-feedback rounded-full px-4 py-2 text-sm font-medium text-[var(--color-cream-dim)] transition-colors duration-200 ease-out hover:bg-white/5 hover:text-[var(--color-cream)]"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2">
+          <a
+            href="#cta"
+            className="press-feedback hidden rounded-full bg-[var(--color-sin-red)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] shadow-[var(--shadow-glow-red)] transition-transform duration-200 ease-out hover:scale-[1.03] sm:inline-block"
+          >
+            Shop Sinners
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            className="press-feedback flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[var(--color-ink)]/70 text-[var(--color-cream)] backdrop-blur-md lg:hidden"
+          >
+            {open ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, transform: 'translateY(-8px) scale(0.98)' }}
+            animate={{ opacity: 1, transform: 'translateY(0px) scale(1)' }}
+            exit={{ opacity: 0, transform: 'translateY(-8px) scale(0.98)' }}
+            transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+            style={{ transformOrigin: 'top right' }}
+            className="mx-5 mt-2 flex flex-col gap-1 rounded-3xl border border-white/10 bg-[var(--color-teal-950)] p-3 shadow-2xl lg:hidden"
+          >
+            {LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="press-feedback rounded-2xl px-4 py-3 text-base font-medium text-[var(--color-cream)] hover:bg-white/5"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#cta"
+              onClick={() => setOpen(false)}
+              className="press-feedback mt-1 rounded-2xl bg-[var(--color-sin-red)] px-4 py-3 text-center text-base font-semibold text-[var(--color-ink)]"
+            >
+              Shop Sinners
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}

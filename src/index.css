@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@import '@fontsource/baloo-2/latin-500.css';
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+
+@theme {
+  --font-display: 'Baloo 2', 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  /* Ground */
+  --color-ink: #0e2429;
+  --color-teal-950: #112a2f;
+  --color-teal-900: #163a41;
+  --color-teal-800: #1d4750;
+  --color-teal-700: #285962;
+  --color-teal-600: #366e78;
+
+  --color-cream: #f7f0e2;
+  --color-cream-dim: #cfd8d4;
+
+  /* Brand accent, pulled from the SINNERS wordmark */
+  --color-sin-red: #ec6a55;
+  --color-sin-red-dim: #d85b48;
+  --color-candy-blue: #8ec1e0;
+  --color-candy-orange: #f0a94e;
+  --color-candy-lilac: #b6a3da;
+  --color-candy-olive: #c9c164;
+  --color-candy-coral: #e57468;
+
+  --shadow-glow-red: 0 18px 45px -12px rgb(236 106 85 / 0.55);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-sin-red);
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .text-outline-ink {
+    -webkit-text-stroke: 6px var(--color-ink);
+    paint-order: stroke fill;
+  }
+
+  .press-feedback {
+    transition: transform 160ms var(--ease-out-strong);
+  }
+  .press-feedback:active {
+    transform: scale(0.97);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+}
