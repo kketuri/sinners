@@ -1,6 +1,10 @@
+import sceneCornerStore from '../../assets/brand/scene-corner-store.svg'
+import sceneFactory from '../../assets/brand/scene-factory.svg'
+import sceneVendingHeist from '../../assets/brand/scene-vending-heist.svg'
 import { BRAND_SCENES } from '../../lib/content'
-import { Mascot } from '../brand/Mascot'
 import { Reveal } from '../Reveal'
+
+const SCENE_IMAGES = [sceneVendingHeist, sceneFactory, sceneCornerStore]
 
 export function BrandWorld() {
   return (
@@ -21,17 +25,20 @@ export function BrandWorld() {
           <Reveal
             key={scene.title}
             delay={i * 0.06}
-            className="w-[78vw] shrink-0 snap-center rounded-3xl border border-white/10 p-8 sm:w-[380px]"
-            style={{ background: scene.bg }}
+            className="w-[85vw] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-[var(--color-teal-950)] sm:w-[460px]"
           >
-            <div
-              className="flex h-16 w-16 items-center justify-center rounded-2xl"
-              style={{ background: `${scene.accent}26` }}
-            >
-              <Mascot className="h-11 w-11" horn={scene.accent} />
+            <img
+              src={SCENE_IMAGES[i]}
+              alt={`${scene.title}: ${scene.body}`}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[1584/672] w-full object-cover"
+              draggable={false}
+            />
+            <div className="p-6">
+              <h3 className="font-display text-2xl font-bold text-[var(--color-cream)]">{scene.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--color-cream-dim)]">{scene.body}</p>
             </div>
-            <h3 className="mt-6 font-display text-2xl font-bold text-[var(--color-cream)]">{scene.title}</h3>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--color-cream-dim)]">{scene.body}</p>
           </Reveal>
         ))}
       </div>

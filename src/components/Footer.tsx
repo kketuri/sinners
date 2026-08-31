@@ -22,7 +22,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-5">
           <div className="col-span-2">
-            <Logo className="text-2xl" />
+            <Logo className="h-8" />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[var(--color-cream-dim)]">
               Caffeinated gummies for staying energized, focused, and dialed in. Sinfully
               delicious, on purpose.

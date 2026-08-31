@@ -63,20 +63,14 @@ export const BRAND_SCENES = [
   {
     title: 'The Vending Heist',
     body: 'Caught mid-robbery, every single time. He never leaves a pack behind.',
-    bg: 'var(--color-teal-800)',
-    accent: 'var(--color-sin-red)',
   },
   {
     title: 'The Factory Floor',
     body: 'Surfing the conveyor belt straight into the mixing vat. Quality control, allegedly.',
-    bg: 'var(--color-teal-900)',
-    accent: 'var(--color-candy-blue)',
   },
   {
     title: 'The Corner Store',
     body: 'Jar by jar, shelf by shelf. The owner knows, and lets it happen anyway.',
-    bg: 'var(--color-teal-700)',
-    accent: 'var(--color-candy-orange)',
   },
 ] as const
 
