@@ -10,10 +10,10 @@ export function BenefitsBeat() {
   return (
     <div id="benefits" className="flex min-h-dvh flex-col justify-center px-5 py-20 sm:px-8 lg:pl-8 lg:pr-4">
       <Reveal>
-        <h2 className="max-w-md font-display text-4xl font-extrabold leading-tight text-[var(--color-cream)] sm:text-5xl">
+        <h2 className="max-w-md font-display text-4xl font-extrabold leading-tight text-[var(--color-ink)] sm:text-5xl">
           Built for what&apos;s next
         </h2>
-        <p className="mt-3 max-w-sm text-base leading-relaxed text-[var(--color-cream-dim)]">
+        <p className="mt-3 max-w-sm text-base leading-relaxed text-[var(--color-ink-dim)]">
           One formula, three reasons people keep a pack in every bag they own.
         </p>
       </Reveal>
@@ -44,22 +44,22 @@ function BenefitTile({
   return (
     <Reveal
       delay={delay}
-      className={`rounded-3xl border border-white/10 p-6 ${large ? 'sm:col-span-3' : ''}`}
-      style={{ background: `linear-gradient(160deg, ${item.color}26, var(--color-teal-900))` }}
+      className={`rounded-3xl border border-black/5 bg-white p-6 shadow-[var(--shadow-card)] ${large ? 'sm:col-span-3' : ''}`}
+      style={{ background: `linear-gradient(160deg, ${item.color}22, #ffffff)` }}
     >
       <div
         className="flex h-11 w-11 items-center justify-center rounded-2xl"
-        style={{ background: `${item.color}33`, color: item.color }}
+        style={{ background: `${item.color}26`, color: item.color }}
       >
         <Icon size={22} weight="bold" />
       </div>
-      <h3 className="mt-4 font-display text-2xl font-bold text-[var(--color-cream)]">{item.title}</h3>
-      <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-[var(--color-cream-dim)]">{item.body}</p>
+      <h3 className="mt-4 font-display text-2xl font-bold text-[var(--color-ink)]">{item.title}</h3>
+      <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-[var(--color-ink-dim)]">{item.body}</p>
       <div className="mt-4 flex items-baseline gap-2">
         <span className="font-display text-3xl font-extrabold" style={{ color: item.color }}>
           {item.stat}
         </span>
-        <span className="text-xs text-[var(--color-cream-dim)]">{item.statLabel}</span>
+        <span className="text-xs text-[var(--color-ink-dim)]">{item.statLabel}</span>
       </div>
     </Reveal>
   )

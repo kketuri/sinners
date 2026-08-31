@@ -16,18 +16,18 @@ export function Nav() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:h-[72px] sm:px-8">
-        <div className="flex h-full items-center rounded-full border border-white/10 bg-[var(--color-ink)]/70 px-4 backdrop-blur-md sm:px-5">
+        <div className="flex h-full items-center rounded-full border border-black/5 bg-[var(--color-cream)]/90 px-4 shadow-[var(--shadow-card)] backdrop-blur-md sm:px-5">
           <a href="#top" className="press-feedback">
             <Logo className="h-6 sm:h-7" />
           </a>
         </div>
 
-        <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-[var(--color-ink)]/70 px-2 py-2 backdrop-blur-md lg:flex">
+        <div className="hidden items-center gap-1 rounded-full border border-black/5 bg-[var(--color-cream)]/90 px-2 py-2 shadow-[var(--shadow-card)] backdrop-blur-md lg:flex">
           {LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="press-feedback rounded-full px-4 py-2 text-sm font-medium text-[var(--color-cream-dim)] transition-colors duration-200 ease-out hover:bg-white/5 hover:text-[var(--color-cream)]"
+              className="press-feedback rounded-full px-4 py-2 text-sm font-medium text-[var(--color-ink-soft)] transition-colors duration-200 ease-out hover:bg-black/5 hover:text-[var(--color-ink)]"
             >
               {link.label}
             </a>
@@ -37,7 +37,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <a
             href="#cta"
-            className="press-feedback hidden rounded-full bg-[var(--color-sin-red)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] shadow-[var(--shadow-glow-red)] transition-transform duration-200 ease-out hover:scale-[1.03] sm:inline-block"
+            className="press-feedback hidden rounded-full bg-[var(--color-sin-red)] px-5 py-3 text-sm font-semibold text-[var(--color-cream)] shadow-[var(--shadow-glow-red)] transition-transform duration-200 ease-out hover:scale-[1.03] sm:inline-block"
           >
             Shop Sinners
           </a>
@@ -46,7 +46,7 @@ export function Nav() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
-            className="press-feedback flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-[var(--color-ink)]/70 text-[var(--color-cream)] backdrop-blur-md lg:hidden"
+            className="press-feedback flex h-11 w-11 items-center justify-center rounded-full border border-black/5 bg-[var(--color-cream)]/90 text-[var(--color-ink)] shadow-[var(--shadow-card)] backdrop-blur-md lg:hidden"
           >
             {open ? <X size={20} weight="bold" /> : <List size={20} weight="bold" />}
           </button>
@@ -61,14 +61,14 @@ export function Nav() {
             exit={{ opacity: 0, transform: 'translateY(-8px) scale(0.98)' }}
             transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
             style={{ transformOrigin: 'top right' }}
-            className="mx-5 mt-2 flex flex-col gap-1 rounded-3xl border border-white/10 bg-[var(--color-teal-950)] p-3 shadow-2xl lg:hidden"
+            className="mx-5 mt-2 flex flex-col gap-1 rounded-3xl border border-black/5 bg-[var(--color-cream)] p-3 shadow-2xl lg:hidden"
           >
             {LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="press-feedback rounded-2xl px-4 py-3 text-base font-medium text-[var(--color-cream)] hover:bg-white/5"
+                className="press-feedback rounded-2xl px-4 py-3 text-base font-medium text-[var(--color-ink)] hover:bg-black/5"
               >
                 {link.label}
               </a>
@@ -76,7 +76,7 @@ export function Nav() {
             <a
               href="#cta"
               onClick={() => setOpen(false)}
-              className="press-feedback mt-1 rounded-2xl bg-[var(--color-sin-red)] px-4 py-3 text-center text-base font-semibold text-[var(--color-ink)]"
+              className="press-feedback mt-1 rounded-2xl bg-[var(--color-sin-red)] px-4 py-3 text-center text-base font-semibold text-[var(--color-cream)]"
             >
               Shop Sinners
             </a>

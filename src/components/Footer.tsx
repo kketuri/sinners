@@ -1,5 +1,6 @@
 import { InstagramLogo, TiktokLogo, XLogo } from '@phosphor-icons/react'
 import { Logo } from './brand/Logo'
+import { Sparkle } from './brand/CandyBits'
 
 const COLUMNS = [
   {
@@ -18,7 +19,8 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 px-5 pb-10 pt-16 sm:px-8">
+    <footer className="relative overflow-hidden rounded-t-[2.5rem] bg-[var(--color-ink)] px-5 pb-10 pt-16 sm:px-8">
+      <Sparkle className="pointer-events-none absolute right-10 top-10 h-5 w-5 opacity-30" fill="var(--color-candy-lilac)" />
       <div className="mx-auto max-w-[1400px]">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-5">
           <div className="col-span-2">

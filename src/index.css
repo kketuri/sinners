@@ -12,7 +12,7 @@
   --font-display: 'Baloo 2', 'Manrope', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
 
-  /* Ground */
+  /* Dark bookends: the night-heist hero and the footer */
   --color-ink: #0e2429;
   --color-teal-950: #112a2f;
   --color-teal-900: #163a41;
@@ -20,19 +20,29 @@
   --color-teal-700: #285962;
   --color-teal-600: #366e78;
 
-  --color-cream: #f7f0e2;
+  --color-cream: #fdf6e8;
   --color-cream-dim: #cfd8d4;
+
+  /* Daylight world: the candy-land body of the page */
+  --color-paper: #fff8ec;
+  --color-ink-soft: #38504f;
+  --color-ink-dim: #6a7d78;
+  --color-tint-peach: #fdecda;
+  --color-tint-mint: #e8f2e4;
+  --color-tint-sky: #e6f1f4;
+  --color-tint-lilac: #f1e9f6;
 
   /* Brand accent, pulled from the SINNERS wordmark */
   --color-sin-red: #ec6a55;
   --color-sin-red-dim: #d85b48;
-  --color-candy-blue: #8ec1e0;
-  --color-candy-orange: #f0a94e;
-  --color-candy-lilac: #b6a3da;
-  --color-candy-olive: #c9c164;
+  --color-candy-blue: #6fa9cf;
+  --color-candy-orange: #ef9c3b;
+  --color-candy-lilac: #a68cd0;
+  --color-candy-olive: #b3a83f;
   --color-candy-coral: #e57468;
 
   --shadow-glow-red: 0 18px 45px -12px rgb(236 106 85 / 0.55);
+  --shadow-card: 0 16px 34px -16px rgb(14 36 41 / 0.22);
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
@@ -44,20 +54,20 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-cream);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
     background-color: var(--color-sin-red);
-    color: var(--color-ink);
+    color: var(--color-cream);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -78,11 +88,6 @@
 @layer utilities {
   .font-display {
     font-family: var(--font-display);
-  }
-
-  .text-outline-ink {
-    -webkit-text-stroke: 6px var(--color-ink);
-    paint-order: stroke fill;
   }
 
   .press-feedback {

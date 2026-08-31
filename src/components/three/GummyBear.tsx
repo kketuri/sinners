@@ -8,7 +8,7 @@ const BASE_YAW = Math.PI * 0.18
 
 export function GummyBear({
   progress,
-  colors = ['#ec6a55', '#f0a94e', '#8ec1e0'],
+  colors = ['#ec6a55', '#ef9c3b', '#6fa9cf'],
 }: {
   progress: MotionValue<number>
   colors?: [string, string, string]

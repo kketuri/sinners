@@ -8,7 +8,7 @@ import { Testimonials } from './components/sections/Testimonials'
 
 function App() {
   return (
-    <div className="min-h-dvh bg-[var(--color-ink)]">
+    <div className="min-h-dvh bg-[var(--color-paper)]">
       <Nav />
       <main>
         <ProductStory />

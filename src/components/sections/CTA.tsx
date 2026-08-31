@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle } from '@phosphor-icons/react'
 import { type FormEvent, useState } from 'react'
 import { Mascot } from '../brand/Mascot'
 import { Reveal } from '../Reveal'
+import { CandyCoin, Sparkle, WrappedCandy } from '../brand/CandyBits'
 
 export function CTA() {
   const [email, setEmail] = useState('')
@@ -19,25 +20,29 @@ export function CTA() {
   }
 
   return (
-    <section id="cta" className="px-5 py-20 sm:px-8 sm:py-28">
+    <section id="cta" className="bg-[var(--color-paper)] px-5 py-20 sm:px-8 sm:py-28">
       <Reveal
-        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] border border-white/10 px-6 py-16 text-center sm:px-12 sm:py-20"
-        style={{ background: 'linear-gradient(155deg, var(--color-teal-800), var(--color-ink))' }}
+        className="relative mx-auto max-w-[1400px] overflow-hidden rounded-[2.5rem] px-6 py-16 text-center shadow-[var(--shadow-card)] sm:px-12 sm:py-20"
+        style={{ background: 'linear-gradient(155deg, var(--color-sin-red), var(--color-sin-red-dim))' }}
       >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[var(--color-sin-red)]/15">
+        <WrappedCandy className="pointer-events-none absolute left-10 top-12 hidden h-7 w-14 -rotate-12 opacity-30 sm:block" fill="var(--color-cream)" />
+        <CandyCoin className="pointer-events-none absolute right-12 bottom-16 h-8 w-8 opacity-30" fill="var(--color-cream)" />
+        <Sparkle className="pointer-events-none absolute right-16 top-16 h-5 w-5 opacity-40" fill="var(--color-cream)" />
+
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white/20">
           <Mascot className="h-11 w-11" />
         </div>
 
         <h2 className="mx-auto mt-6 max-w-lg font-display text-4xl font-extrabold leading-tight text-[var(--color-cream)] sm:text-5xl">
           Give in already.
         </h2>
-        <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-[var(--color-cream-dim)]">
+        <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-[var(--color-cream)]/85">
           Get 15% off your first pack and first word on new flavors.
         </p>
 
         {submitted ? (
-          <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-full border border-[var(--color-candy-olive)]/40 bg-[var(--color-candy-olive)]/10 px-6 py-4 text-[var(--color-cream)]">
-            <CheckCircle size={20} weight="fill" className="text-[var(--color-candy-olive)]" />
+          <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-full border border-white/30 bg-white/15 px-6 py-4 text-[var(--color-cream)]">
+            <CheckCircle size={20} weight="fill" className="text-[var(--color-cream)]" />
             <span className="text-sm font-medium">You&apos;re in. Check your inbox for the code.</span>
           </div>
         ) : (
@@ -59,18 +64,18 @@ export function CTA() {
                 }}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'email-error' : undefined}
-                className="w-full rounded-full border border-white/15 bg-white/5 px-5 py-4 text-base text-[var(--color-cream)] placeholder:text-[var(--color-cream-dim)]/70 outline-none transition-colors duration-200 ease-out focus:border-[var(--color-sin-red)]"
+                className="w-full rounded-full border border-white/30 bg-white/15 px-5 py-4 text-base text-[var(--color-cream)] placeholder:text-[var(--color-cream)]/70 outline-none transition-colors duration-200 ease-out focus:border-white/70"
               />
               <button
                 type="submit"
-                className="press-feedback flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--color-sin-red)] px-6 py-4 text-base font-semibold text-[var(--color-ink)] shadow-[var(--shadow-glow-red)] transition-transform duration-200 ease-out hover:scale-[1.03]"
+                className="press-feedback flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--color-cream)] px-6 py-4 text-base font-semibold text-[var(--color-sin-red-dim)] shadow-lg transition-transform duration-200 ease-out hover:scale-[1.03]"
               >
                 Get My Code
                 <ArrowRight size={18} weight="bold" />
               </button>
             </div>
             {error && (
-              <p id="email-error" className="mt-2 px-2 text-sm text-[var(--color-sin-red)]">
+              <p id="email-error" className="mt-2 px-2 text-sm text-[var(--color-cream)]">
                 {error}
               </p>
             )}

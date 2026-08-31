@@ -4,10 +4,10 @@ import { Reveal } from '../Reveal'
 
 export function Testimonials() {
   return (
-    <section id="reviews" className="border-t border-white/5 bg-[var(--color-ink)] py-20 sm:py-28">
+    <section id="reviews" className="bg-[var(--color-tint-sky)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <h2 className="max-w-md font-display text-4xl font-extrabold leading-tight text-[var(--color-cream)] sm:text-5xl">
+          <h2 className="max-w-md font-display text-4xl font-extrabold leading-tight text-[var(--color-ink)] sm:text-5xl">
             Repeat offenders
           </h2>
         </Reveal>
@@ -17,7 +17,7 @@ export function Testimonials() {
             <Reveal
               key={t.name}
               delay={i * 0.06}
-              className={`max-w-xl rounded-3xl border border-white/10 bg-[var(--color-teal-900)] p-7 sm:p-8 ${
+              className={`max-w-xl rounded-3xl border border-black/5 bg-white p-7 shadow-[var(--shadow-card)] sm:p-8 ${
                 i % 2 === 1 ? 'self-end text-right' : 'self-start'
               }`}
             >
@@ -26,10 +26,10 @@ export function Testimonials() {
                 weight="fill"
                 className={i % 2 === 1 ? 'ml-auto text-[var(--color-sin-red)]' : 'text-[var(--color-sin-red)]'}
               />
-              <p className="mt-4 text-lg leading-relaxed text-[var(--color-cream)]">{t.quote}</p>
-              <p className="mt-5 text-sm font-semibold text-[var(--color-cream)]">
+              <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink)]">{t.quote}</p>
+              <p className="mt-5 text-sm font-semibold text-[var(--color-ink)]">
                 {t.name}
-                <span className="ml-2 font-normal text-[var(--color-cream-dim)]">{t.role}</span>
+                <span className="ml-2 font-normal text-[var(--color-ink-dim)]">{t.role}</span>
               </p>
             </Reveal>
           ))}
