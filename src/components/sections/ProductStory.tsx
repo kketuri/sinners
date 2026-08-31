@@ -22,6 +22,9 @@ export function ProductStory() {
   const gummyXvw = useTransform(progress, [0, 0.26, 0.36, 0.62, 0.7, 1], [24, 24, 0, 0, -24, -24])
   const gummyTransform = useMotionTemplate`translateX(${gummyXvw}vw)`
 
+  const bgPosY = useTransform(progress, [0, 1], [6, 94])
+  const bgObjectPosition = useMotionTemplate`center ${bgPosY}%`
+
   const heroOpacityRaw = useTransform(progress, [0, 0.1, 0.18], [1, 1, 0])
   const heroOpacity = useMotionTemplate`${heroOpacityRaw}`
   const heroYPx = useTransform(progress, [0, 0.1, 0.18], [0, 0, -24])
@@ -32,14 +35,15 @@ export function ProductStory() {
       {/* Desktop: pinned scroll sequence — gummy travels right -> center -> left as bubbles arrive */}
       <div id="story" ref={wrapperRef} className="relative hidden lg:block" style={{ height: '380vh' }}>
         <div className="sticky top-0 h-dvh overflow-hidden">
-          <img
+          <motion.img
             src={heroBg}
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: 'center 38%' }}
+            style={{ objectPosition: bgObjectPosition }}
             draggable={false}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-ink)]/30 via-transparent to-[var(--color-ink)]/20" />
+          <div className="absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r from-[var(--color-ink)]/55 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[var(--color-paper)]" />
 
           <div className="relative z-10 mx-auto h-full max-w-[1400px] px-8">
