@@ -15,10 +15,10 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
-      <nav className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-5 sm:h-[72px] sm:px-8">
-        <div className="flex h-full items-center rounded-full border border-black/5 bg-[var(--color-cream)]/90 px-4 shadow-[var(--shadow-card)] backdrop-blur-md sm:px-5">
+      <nav className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 sm:h-24 sm:px-8">
+        <div className="flex h-full items-center rounded-full border border-black/5 bg-[var(--color-cream)]/90 px-3 shadow-[var(--shadow-card)] backdrop-blur-md sm:px-4">
           <a href="#top" className="press-feedback">
-            <Logo className="h-11 sm:h-12" />
+            <Logo className="h-16 sm:h-20" />
           </a>
         </div>
 

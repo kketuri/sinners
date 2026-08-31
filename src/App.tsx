@@ -1,6 +1,5 @@
 import { Footer } from './components/Footer'
 import { Nav } from './components/Nav'
-import { BrandWorld } from './components/sections/BrandWorld'
 import { CTA } from './components/sections/CTA'
 import { Flavors } from './components/sections/Flavors'
 import { ProductStory } from './components/sections/ProductStory'
@@ -12,7 +11,6 @@ function App() {
       <Nav />
       <main>
         <ProductStory />
-        <BrandWorld />
         <Flavors />
         <Testimonials />
         <CTA />

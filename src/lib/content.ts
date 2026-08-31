@@ -59,21 +59,6 @@ export const BENEFITS = [
   },
 ] as const
 
-export const BRAND_SCENES = [
-  {
-    title: 'The Vending Heist',
-    body: 'Caught mid-robbery, every single time. He never leaves a pack behind.',
-  },
-  {
-    title: 'The Factory Floor',
-    body: 'Surfing the conveyor belt straight into the mixing vat. Quality control, allegedly.',
-  },
-  {
-    title: 'The Corner Store',
-    body: 'Jar by jar, shelf by shelf. The owner knows, and lets it happen anyway.',
-  },
-] as const
-
 export const FLAVORS = [
   {
     name: 'Mango Menace',
