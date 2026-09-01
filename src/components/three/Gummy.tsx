@@ -3,10 +3,10 @@ import type { MotionValue } from 'motion/react'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
-const ROTATIONS = Math.PI * 5.4
-const BASE_YAW = Math.PI * 0.18
+const ROTATION = Math.PI
+const BASE_YAW = Math.PI * 0.22
 
-export function GummyBear({
+export function Gummy({
   progress,
   colors = ['#ec6a55', '#ef9c3b', '#6fa9cf'],
 }: {
@@ -46,7 +46,7 @@ export function GummyBear({
     tilt.current.y = THREE.MathUtils.damp(tilt.current.y, targetTiltY, 4, delta)
 
     const p = progress.get()
-    group.current.rotation.y = BASE_YAW + p * ROTATIONS + tilt.current.y
+    group.current.rotation.y = BASE_YAW + p * ROTATION + tilt.current.y
     group.current.rotation.x = tilt.current.x
     group.current.rotation.z = Math.sin(clock.current * 0.5) * 0.045
     group.current.position.y = Math.sin(clock.current * 0.7) * 0.07 - p * 0.15
@@ -60,37 +60,8 @@ export function GummyBear({
 
   return (
     <group ref={group} scale={1.15} dispose={null}>
-      <mesh position={[0, -0.05, 0]} scale={[1, 1.15, 0.88]} material={material} castShadow receiveShadow>
-        <sphereGeometry args={[0.5, 48, 48]} />
-      </mesh>
-
-      <mesh position={[0, 0.75, 0]} material={material} castShadow>
-        <sphereGeometry args={[0.38, 48, 48]} />
-      </mesh>
-
-      <mesh position={[-0.3, 1.06, 0]} material={material}>
-        <sphereGeometry args={[0.12, 24, 24]} />
-      </mesh>
-      <mesh position={[0.3, 1.06, 0]} material={material}>
-        <sphereGeometry args={[0.12, 24, 24]} />
-      </mesh>
-
-      <mesh position={[0, 0.68, 0.28]} scale={[0.52, 0.4, 0.46]} material={material}>
-        <sphereGeometry args={[0.2, 32, 32]} />
-      </mesh>
-
-      <mesh position={[-0.53, 0.08, 0.04]} rotation={[0, 0, 0.6]} material={material}>
-        <capsuleGeometry args={[0.115, 0.4, 8, 16]} />
-      </mesh>
-      <mesh position={[0.53, 0.08, 0.04]} rotation={[0, 0, -0.6]} material={material}>
-        <capsuleGeometry args={[0.115, 0.4, 8, 16]} />
-      </mesh>
-
-      <mesh position={[-0.24, -0.72, 0.04]} rotation={[0.15, 0, 0.1]} material={material}>
-        <capsuleGeometry args={[0.145, 0.4, 8, 16]} />
-      </mesh>
-      <mesh position={[0.24, -0.72, 0.04]} rotation={[0.15, 0, -0.1]} material={material}>
-        <capsuleGeometry args={[0.145, 0.4, 8, 16]} />
+      <mesh rotation={[Math.PI / 2, 0, 0]} material={material} castShadow receiveShadow>
+        <cylinderGeometry args={[0.62, 0.62, 0.26, 64]} />
       </mesh>
     </group>
   )
