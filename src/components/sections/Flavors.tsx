@@ -1,108 +1,103 @@
-import { CheckCircle } from '@phosphor-icons/react'
-import { useState, type CSSProperties, type MouseEvent } from 'react'
+import { ArrowRight } from '@phosphor-icons/react'
+import { useRef, type MouseEvent as ReactMouseEvent, type ReactNode } from 'react'
 import { FLAVORS } from '../../lib/content'
 import { Reveal } from '../Reveal'
 
-const TRAITS = [
-  { key: 'sweet', label: 'Sweet' },
-  { key: 'sour', label: 'Sour' },
-  { key: 'buzz', label: 'Buzz' },
-] as const
+const BUNDLE = {
+  name: 'Variety 4-Pack',
+  body: FLAVORS.map((f) => f.name).join(', '),
+}
 
-function TasteBar({ label, value, color }: { label: string; value: number; color: string }) {
+function FlavorCan({ name, colors }: { name: string; colors: readonly [string, string] }) {
   return (
-    <div className="flex items-center gap-2">
-      <span className="w-9 shrink-0 text-[0.65rem] font-semibold tracking-wide text-[var(--color-ink-dim)] uppercase">
-        {label}
+    <div
+      className="flex h-full w-20 shrink-0 items-center justify-center overflow-hidden rounded-[1.75rem] shadow-[0_16px_32px_-16px_rgba(0,0,0,0.55)]"
+      style={{ background: `linear-gradient(155deg, ${colors[0]}, ${colors[1]})` }}
+    >
+      <span
+        className="font-display text-lg font-extrabold whitespace-nowrap text-[var(--color-cream)]"
+        style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
+      >
+        {name}
       </span>
-      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--color-ink)]/10">
-        <div className="h-full rounded-full" style={{ width: `${value * 10}%`, background: color }} />
-      </div>
     </div>
   )
 }
 
-export function Flavors() {
-  const [selected, setSelected] = useState(0)
+function BundleCan() {
+  return (
+    <div className="flex h-full w-20 shrink-0 gap-1 overflow-hidden rounded-[1.75rem] shadow-[0_16px_32px_-16px_rgba(0,0,0,0.55)]">
+      {FLAVORS.map((flavor) => (
+        <div key={flavor.name} className="h-full flex-1" style={{ background: flavor.colors[0] }} />
+      ))}
+    </div>
+  )
+}
 
-  function handleShine(e: MouseEvent<HTMLButtonElement>) {
-    const rect = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`)
-    e.currentTarget.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`)
+function FlavorCard({ name, body, delay, children }: { name: string; body: string; delay: number; children: ReactNode }) {
+  return (
+    <Reveal delay={delay} className="flex w-64 shrink-0 snap-start flex-col items-center gap-5 sm:w-72">
+      <div className="flex h-80 w-full items-center justify-center rounded-[2rem] bg-[var(--color-cream)]/[0.06] p-6">
+        {children}
+      </div>
+      <div className="text-center">
+        <p className="font-display text-lg font-bold text-[var(--color-cream)] sm:text-xl">{name}</p>
+        <p className="mt-1.5 text-sm leading-snug text-[var(--color-mustard)] sm:text-base">{body}</p>
+      </div>
+    </Reveal>
+  )
+}
+
+export function Flavors() {
+  const scrollerRef = useRef<HTMLDivElement>(null)
+
+  function onDragStart(e: ReactMouseEvent) {
+    const el = scrollerRef.current
+    if (!el) return
+    const startX = e.clientX
+    const startScroll = el.scrollLeft
+    el.classList.add('cursor-grabbing')
+
+    function onMove(ev: MouseEvent) {
+      el!.scrollLeft = startScroll - (ev.clientX - startX)
+    }
+    function onUp() {
+      el!.classList.remove('cursor-grabbing')
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
+    }
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
   }
 
   return (
-    <section id="flavors" className="bg-[var(--color-mustard)] py-20 sm:py-28">
+    <section id="flavors" className="bg-[var(--color-ink)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <Reveal>
-          <h2 className="max-w-2xl font-display text-5xl leading-[0.95] font-extrabold text-[var(--color-ink)] text-stroke-lg sm:text-7xl">
-            Four ways to sin
-          </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--color-ink)]">
-            Four flavors in the first batch. Each one looks harmless. Each one hits back.
+        <div className="flex items-end justify-between gap-6">
+          <Reveal>
+            <h2 className="font-display text-5xl leading-[0.95] font-extrabold text-[var(--color-cream)] sm:text-7xl">
+              Four ways to sin
+            </h2>
+          </Reveal>
+          <p className="hidden shrink-0 items-center gap-2 text-sm font-medium tracking-wide text-[var(--color-cream-dim)] sm:flex">
+            Drag to view
+            <ArrowRight size={16} weight="bold" />
           </p>
-        </Reveal>
+        </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-4 sm:grid-rows-2">
+        <div
+          ref={scrollerRef}
+          onMouseDown={onDragStart}
+          className="no-scrollbar mt-12 flex cursor-grab gap-6 overflow-x-auto scroll-smooth select-none snap-x snap-mandatory pb-2"
+        >
           {FLAVORS.map((flavor, i) => (
-            <Reveal
-              key={flavor.name}
-              delay={i * 0.05}
-              className={flavor.big ? 'sm:col-span-2 sm:row-span-2' : i === 1 ? 'sm:col-span-2' : ''}
-            >
-              <button
-                type="button"
-                onClick={() => setSelected(i)}
-                onMouseMove={handleShine}
-                aria-pressed={selected === i}
-                style={{ '--mx': '50%', '--my': '50%' } as CSSProperties}
-                className={`sticker-card group relative w-full overflow-hidden rounded-[1.75rem] bg-[var(--color-cream)] p-6 text-left transition-transform duration-200 ease-out hover:-translate-y-1 sm:p-7 ${
-                  selected === i ? '-translate-y-1' : ''
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
-                  style={{
-                    background: 'radial-gradient(circle at var(--mx) var(--my), rgba(255,255,255,0.55), transparent 55%)',
-                  }}
-                />
-
-                <span
-                  className="sticker-badge absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-200 ease-out group-hover:scale-110 sm:h-14 sm:w-14"
-                  style={{ background: flavor.colors[0] }}
-                >
-                  {selected === i && (
-                    <CheckCircle size={20} weight="fill" className="text-[var(--color-cream)]" />
-                  )}
-                </span>
-
-                <p className="text-xs font-bold tracking-[0.18em] text-[var(--color-ink-dim)] uppercase">
-                  No. 0{i + 1}
-                </p>
-                <h3
-                  className="mt-2 max-w-[80%] font-display text-3xl font-extrabold leading-[0.95] text-stroke sm:text-4xl"
-                  style={{ color: flavor.colors[0] }}
-                >
-                  {flavor.name}
-                </h3>
-                <p className="mt-3 max-w-[32ch] text-sm leading-relaxed text-[var(--color-ink-dim)] sm:text-base">
-                  {flavor.body}
-                </p>
-
-                <div className="mt-5 flex flex-col gap-2">
-                  {TRAITS.map((trait) => (
-                    <TasteBar
-                      key={trait.key}
-                      label={trait.label}
-                      value={flavor.profile[trait.key]}
-                      color={flavor.colors[0]}
-                    />
-                  ))}
-                </div>
-              </button>
-            </Reveal>
+            <FlavorCard key={flavor.name} name={flavor.name} body={flavor.body} delay={i * 0.05}>
+              <FlavorCan name={flavor.name} colors={flavor.colors} />
+            </FlavorCard>
           ))}
+          <FlavorCard name={BUNDLE.name} body={BUNDLE.body} delay={FLAVORS.length * 0.05}>
+            <BundleCan />
+          </FlavorCard>
         </div>
       </div>
     </section>

@@ -64,29 +64,21 @@ export const FLAVORS = [
     name: 'Mango Menace',
     body: 'Sun-ripe mango with a coral-red kick.',
     colors: ['var(--color-candy-orange)', 'var(--color-sin-red)'],
-    profile: { sweet: 8, sour: 3, buzz: 7 },
-    big: true,
   },
   {
     name: 'Blue Raspberry Riot',
     body: 'Electric, tart, gone in one chew.',
     colors: ['var(--color-candy-blue)', 'var(--color-candy-lilac)'],
-    profile: { sweet: 6, sour: 7, buzz: 8 },
-    big: false,
   },
   {
     name: 'Sour Cherry Bomb',
     body: 'Sharp sour shell, sweet payoff.',
     colors: ['var(--color-sin-red)', 'var(--color-candy-coral)'],
-    profile: { sweet: 5, sour: 9, buzz: 6 },
-    big: false,
   },
   {
     name: 'Tropical Trouble',
     body: 'Pineapple and lime, no apologies.',
     colors: ['var(--color-candy-olive)', 'var(--color-candy-orange)'],
-    profile: { sweet: 7, sour: 5, buzz: 7 },
-    big: false,
   },
 ] as const
 
