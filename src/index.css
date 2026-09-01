@@ -12,42 +12,37 @@
   --font-display: 'Baloo 2', 'Manrope', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
 
-  /* Dark bookends: the night-heist hero and the footer */
-  --color-ink: #0e2429;
-  --color-teal-950: #112a2f;
-  --color-teal-900: #163a41;
-  --color-teal-800: #1d4750;
-  --color-teal-700: #285962;
-  --color-teal-600: #366e78;
+  /* Deep Ink: the one dark bookend (footer, borders, primary text) */
+  --color-ink: #29272c;
 
-  --color-cream: #fdf6e8;
-  --color-cream-dim: #cfd8d4;
+  --color-cream: #f5e9d0;
+  --color-cream-dim: #d9c9a4;
 
-  /* Daylight world: the candy-land body of the page */
-  --color-paper: #fff8ec;
-  --color-ink-soft: #38504f;
-  --color-ink-dim: #6a7d78;
-  --color-tint-peach: #fdecda;
-  --color-tint-mint: #e8f2e4;
-  --color-tint-sky: #e6f1f4;
-  --color-tint-lilac: #f1e9f6;
+  /* Warm Cream world: the dusty candy-land body of the page */
+  --color-paper: #f5e9d0;
+  --color-ink-soft: #55505d;
+  --color-ink-dim: #766f80;
+  --color-tint-peach: #efdcc4;
+  --color-tint-mint: #e5e5c9;
+  --color-tint-sky: #dde3ea;
+  --color-tint-lilac: #e5dfe9;
 
   /* Bold flat color blocks (sticker sections) */
-  --color-mustard: #f5b820;
-  --color-sky-bold: #5fb6e8;
+  --color-mustard: #d1c474;
+  --color-sky-bold: #647fa5;
 
-  /* Brand accent, pulled from the SINNERS wordmark — kept vivid and high-contrast against paper/white */
-  --color-sin-red: #f2432c;
-  --color-sin-red-dim: #d6331d;
-  --color-candy-blue: #1f8fd6;
-  --color-candy-orange: #f5900c;
-  --color-candy-lilac: #8447d6;
-  --color-candy-olive: #92a300;
-  --color-candy-coral: #f04a3d;
+  /* Brand accent — Dusty Orange, the "Energy" role in the brand palette */
+  --color-sin-red: #c27c50;
+  --color-sin-red-dim: #a8663f;
+  --color-candy-blue: #647fa5;
+  --color-candy-orange: #d19a78;
+  --color-candy-lilac: #81759a;
+  --color-candy-olive: #969a62;
+  --color-candy-coral: #b9676b;
 
-  --shadow-glow-red: 0 18px 45px -12px rgb(242 67 44 / 0.55);
-  --shadow-glow-red-lg: 0 22px 55px -14px rgb(242 67 44 / 0.65);
-  --shadow-card: 0 16px 34px -16px rgb(14 36 41 / 0.22);
+  --shadow-glow-red: 0 18px 45px -12px rgb(194 124 80 / 0.5);
+  --shadow-glow-red-lg: 0 22px 55px -14px rgb(194 124 80 / 0.6);
+  --shadow-card: 0 16px 34px -16px rgb(41 39 44 / 0.22);
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);

@@ -6,7 +6,7 @@ export function Flavors() {
     <section id="flavors" className="bg-[var(--color-mustard)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <h2 className="max-w-2xl font-display text-5xl leading-[0.95] font-extrabold text-[var(--color-cream)] text-stroke-lg sm:text-7xl">
+          <h2 className="max-w-2xl font-display text-5xl leading-[0.95] font-extrabold text-[var(--color-ink)] text-stroke-lg sm:text-7xl">
             Four ways to sin
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--color-ink)]">

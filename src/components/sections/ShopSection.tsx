@@ -82,7 +82,7 @@ export function ShopSection() {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="press-feedback flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-sin-red)] px-6 py-4 text-base font-semibold text-[var(--color-cream)] shadow-[var(--shadow-glow-red)] transition-[transform,box-shadow] duration-200 ease-out hover:scale-[1.03] hover:shadow-[var(--shadow-glow-red-lg)] sm:flex-1"
+                className="press-feedback flex w-full items-center justify-center gap-2 rounded-full bg-[var(--color-sin-red)] px-6 py-4 text-base font-semibold text-[var(--color-ink)] shadow-[var(--shadow-glow-red)] transition-[transform,box-shadow] duration-200 ease-out hover:scale-[1.03] hover:shadow-[var(--shadow-glow-red-lg)] sm:flex-1"
               >
                 {added ? (
                   <>

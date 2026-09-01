@@ -54,7 +54,7 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <a
             href="#shop"
-            className="press-feedback hidden rounded-full bg-[var(--color-sin-red)] px-5 py-3 text-sm font-semibold text-[var(--color-cream)] shadow-[var(--shadow-glow-red)] transition-[transform,box-shadow] duration-200 ease-out hover:scale-[1.05] hover:shadow-[var(--shadow-glow-red-lg)] sm:inline-block"
+            className="press-feedback hidden rounded-full bg-[var(--color-sin-red)] px-5 py-3 text-sm font-semibold text-[var(--color-ink)] shadow-[var(--shadow-glow-red)] transition-[transform,box-shadow] duration-200 ease-out hover:scale-[1.05] hover:shadow-[var(--shadow-glow-red-lg)] sm:inline-block"
           >
             Shop Sinners
           </a>
@@ -99,7 +99,7 @@ export function Nav() {
             <a
               href="#shop"
               onClick={() => setOpen(false)}
-              className="press-feedback mt-1 rounded-2xl bg-[var(--color-sin-red)] px-4 py-3 text-center text-base font-semibold text-[var(--color-cream)]"
+              className="press-feedback mt-1 rounded-2xl bg-[var(--color-sin-red)] px-4 py-3 text-center text-base font-semibold text-[var(--color-ink)]"
             >
               Shop Sinners
             </a>

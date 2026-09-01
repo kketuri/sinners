@@ -33,16 +33,16 @@ export function CTA() {
           <Mascot className="h-11 w-11" />
         </div>
 
-        <h2 className="mx-auto mt-6 max-w-lg font-display text-4xl font-extrabold leading-tight text-[var(--color-cream)] sm:text-5xl">
+        <h2 className="mx-auto mt-6 max-w-lg font-display text-4xl font-extrabold leading-tight text-[var(--color-ink)] sm:text-5xl">
           Give in already.
         </h2>
-        <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-[var(--color-cream)]/85">
+        <p className="mx-auto mt-3 max-w-sm text-base leading-relaxed text-[var(--color-ink)]/80">
           Get 15% off your first pack and first word on new flavors.
         </p>
 
         {submitted ? (
-          <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-full border border-white/30 bg-white/15 px-6 py-4 text-[var(--color-cream)]">
-            <CheckCircle size={20} weight="fill" className="text-[var(--color-cream)]" />
+          <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-full border border-[var(--color-ink)]/20 bg-[var(--color-cream)]/70 px-6 py-4 text-[var(--color-ink)]">
+            <CheckCircle size={20} weight="fill" className="text-[var(--color-ink)]" />
             <span className="text-sm font-medium">You&apos;re in. Check your inbox for the code.</span>
           </div>
         ) : (
@@ -64,18 +64,18 @@ export function CTA() {
                 }}
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? 'email-error' : undefined}
-                className="w-full rounded-full border border-white/30 bg-white/15 px-5 py-4 text-base text-[var(--color-cream)] placeholder:text-[var(--color-cream)]/70 outline-none transition-colors duration-200 ease-out focus:border-white/70"
+                className="w-full rounded-full border border-[var(--color-ink)]/20 bg-[var(--color-cream)]/70 px-5 py-4 text-base text-[var(--color-ink)] placeholder:text-[var(--color-ink)]/50 outline-none transition-colors duration-200 ease-out focus:border-[var(--color-ink)]/50"
               />
               <button
                 type="submit"
-                className="press-feedback flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--color-cream)] px-6 py-4 text-base font-semibold text-[var(--color-sin-red-dim)] shadow-lg transition-transform duration-200 ease-out hover:scale-[1.05]"
+                className="press-feedback flex shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--color-ink)] px-6 py-4 text-base font-semibold text-[var(--color-cream)] shadow-lg transition-transform duration-200 ease-out hover:scale-[1.05]"
               >
                 Get My Code
                 <ArrowRight size={18} weight="bold" />
               </button>
             </div>
             {error && (
-              <p id="email-error" className="mt-2 px-2 text-sm text-[var(--color-cream)]">
+              <p id="email-error" className="mt-2 px-2 text-sm text-[var(--color-ink)]">
                 {error}
               </p>
             )}

@@ -7,7 +7,7 @@ export function Testimonials() {
     <section id="reviews" className="bg-[var(--color-sky-bold)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <Reveal>
-          <h2 className="max-w-lg font-display text-5xl leading-[0.95] font-extrabold text-[var(--color-cream)] text-stroke-lg sm:text-6xl">
+          <h2 className="max-w-lg font-display text-5xl leading-[0.95] font-extrabold text-[var(--color-ink)] text-stroke-lg sm:text-6xl">
             Repeat offenders
           </h2>
         </Reveal>
