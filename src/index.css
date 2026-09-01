@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import '@fontsource/baloo-2/latin-500.css';
+@import '@fontsource/baloo-2/latin-600.css';
+@import '@fontsource/baloo-2/latin-700.css';
+@import '@fontsource/baloo-2/latin-800.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+
+@theme {
+  --font-display: 'Baloo 2', 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+
+  /* Deep Ink: the one dark bookend (footer, borders, primary text) */
+  --color-ink: #29272c;
+
+  --color-cream: #f5e9d0;
+  --color-cream-dim: #d9c9a4;
+
+  /* Warm Cream world: the dusty candy-land body of the page */
+  --color-paper: #f5e9d0;
+  --color-ink-soft: #55505d;
+  --color-ink-dim: #766f80;
+  --color-tint-peach: #efdcc4;
+  --color-tint-mint: #e5e5c9;
+  --color-tint-sky: #dde3ea;
+  --color-tint-lilac: #e5dfe9;
+
+  /* Bold flat color blocks (sticker sections) */
+  --color-mustard: #d1c474;
+  --color-sky-bold: #647fa5;
+
+  /* Brand accent — Dusty Orange, the "Energy" role in the brand palette */
+  --color-sin-red: #c27c50;
+  --color-sin-red-dim: #a8663f;
+  --color-candy-blue: #647fa5;
+  --color-candy-orange: #d19a78;
+  --color-candy-lilac: #81759a;
+  --color-candy-olive: #969a62;
+  --color-candy-coral: #b9676b;
+
+  --shadow-glow-red: 0 18px 45px -12px rgb(194 124 80 / 0.5);
+  --shadow-glow-red-lg: 0 22px 55px -14px rgb(194 124 80 / 0.6);
+  --shadow-card: 0 16px 34px -16px rgb(41 39 44 / 0.22);
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-sin-red);
+    color: var(--color-cream);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .press-feedback {
+    transition: transform 160ms var(--ease-out-strong);
+  }
+  .press-feedback:active {
+    transform: scale(0.97);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Sticker-card system: thick ink border + hard offset shadow (no blur) */
+  .sticker-card {
+    border: 3px solid var(--color-ink);
+    box-shadow: 6px 6px 0 0 var(--color-ink);
+  }
+  .sticker-card-sm {
+    border: 2.5px solid var(--color-ink);
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+  }
+  .sticker-badge {
+    border: 3px solid var(--color-ink);
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 3px var(--color-cream);
+    paint-order: stroke fill;
+  }
+  .text-stroke-lg {
+    -webkit-text-stroke: 5px var(--color-cream);
+    paint-order: stroke fill;
+  }
+}
